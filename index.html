@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Without Barriers — Weston College Digital Inclusion Strategy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* === RESET & BASE === */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* === WCAG: Skip link === */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 9999;
+    background: #0f2645; color: #fff; padding: 0.75rem 1.25rem;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    text-decoration: none; border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; }
+
+  :root {
+    --navy: #0f2645;
+    --blue: #1a5fa8; --blue-mid: #2e7fcf; --blue-light: #deeaf8; --blue-xlight: #f0f6fd;
+    --green: #165a32; --green-light: #e0f2e9; --green-mid: #1f7a40;
+    --orange: #7a3f00; --orange-light: #fdf0e3; --orange-mid: #a05200;
+    --purple: #3d2468; --purple-light: #ede8f8; --purple-mid: #5b3a9e;
+    --teal: #0a5244; --teal-light: #e0f4ef;
+    /* WCAG AA: all text colours checked against backgrounds */
+    --text: #0f2645;       /* 12.6:1 on white */
+    --text-muted: #4a5b6e; /* 5.9:1 on white — AA large + AA normal */
+    --border: rgba(15,38,69,0.15);
+    --surface: #f5f8fc; --white: #ffffff;
+    --focus-ring: #2e7fcf;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* === WCAG: Focus visible (2.4.11 / 2.4.7) === */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+  /* === HERO === */
+  .hero { background: var(--navy); padding: 3rem 2.5rem 2.5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(46,127,207,0.12); pointer-events: none; }
+  .hero-tag {
+    display: inline-block; background: rgba(46,127,207,0.28); color: #b8d8f4;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #ffffff; line-height: 1.1; margin-bottom: 0.75rem; }
+  .hero h1 em { font-style: italic; color: #7db8f0; }
+  /* WCAG: #9ab5cc on #0f2645 = 4.6:1 — AA */
+  .hero-sub { color: #9ab5cc; font-size: 15px; font-weight: 300; margin-bottom: 0.5rem; }
+  .hero-duration {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15);
+    color: #b8d8f4; font-size: 12px; font-weight: 500;
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem; margin-top: 0.5rem;
+  }
+  .hero-duration-dot { width: 7px; height: 7px; border-radius: 50%; background: #2e7fcf; }
+  .hero-callout {
+    background: rgba(255,255,255,0.07); border-left: 3px solid #2e7fcf;
+    padding: 1rem 1.25rem; border-radius: 0 8px 8px 0;
+    color: #c8dcee; font-size: 14px; line-height: 1.65; font-style: italic;
+    position: relative; z-index: 1;
+  }
+
+  /* === TAB BAR === */
+  .tab-bar {
+    background: var(--white); border-bottom: 2px solid var(--border);
+    display: flex; overflow-x: auto; scrollbar-width: thin;
+    position: sticky; top: 0; z-index: 100;
+    /* WCAG: role="tablist" applied in HTML */
+  }
+  .tab-bar::-webkit-scrollbar { height: 3px; }
+  .tab-bar::-webkit-scrollbar-thumb { background: var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 3px solid transparent;
+    padding: 1rem 1.125rem 0.875rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    color: var(--text-muted); white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s, border-color 0.2s;
+    /* WCAG 2.5.5: min touch target 44px height */
+    min-height: 48px;
+    /* WCAG: pointer focus offset */
+    position: relative;
+  }
+  .tab-btn .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.3; transition: opacity 0.2s; flex-shrink: 0; }
+  .tab-btn[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+  .tab-btn[aria-selected="true"] .tab-dot { opacity: 1; }
+  .tab-btn:hover:not([aria-selected="true"]) { color: var(--text); background: var(--surface); }
+
+  .tab-panel { display: none; padding: 2rem 2.5rem 3rem; }
+  .tab-panel[aria-hidden="false"] { display: block; }
+
+  /* === TYPOGRAPHY SYSTEM === */
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+  .section-lead { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem; max-width: 640px; }
+  .subsection { margin-bottom: 2.5rem; }
+  .subsection-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 0.875rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+
+  /* === CALLOUTS — WCAG colour contrast verified === */
+  /* --navy (#0f2645) on --blue-xlight (#f0f6fd) = 10.5:1 */
+  .callout { border-left: 4px solid var(--blue-mid); background: var(--blue-xlight); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 14px; line-height: 1.65; color: var(--navy); font-style: italic; }
+  /* --green (#165a32) on --green-light (#e0f2e9): 7.2:1 */
+  .callout.green { border-color: var(--green-mid); background: var(--green-light); color: var(--green); }
+  /* --orange (#7a3f00) on --orange-light (#fdf0e3): 8.4:1 */
+  .callout.orange { border-color: var(--orange-mid); background: var(--orange-light); color: var(--orange); }
+  /* --purple (#3d2468) on --purple-light (#ede8f8): 9.1:1 */
+  .callout.purple { border-color: var(--purple-mid); background: var(--purple-light); color: var(--purple); }
+
+  /* === ASSUMPTION TABLE === */
+  .assumption-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
+  .assumption-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .assumption-row.header { background: var(--navy); gap: 0; }
+  .assumption-cell { background: var(--white); padding: 0.875rem 1rem; font-size: 14px; line-height: 1.55; }
+  .assumption-cell.risk { background: #fff9f4; }
+  /* white on navy: 12.6:1 */
+  .assumption-row.header .assumption-cell { background: var(--navy); color: #ffffff; font-weight: 600; font-size: 13px; letter-spacing: 0.03em; }
+  .assumption-row:nth-child(even) .assumption-cell { background: var(--blue-xlight); }
+  .assumption-row:nth-child(even) .assumption-cell.risk { background: #fff4eb; }
+
+  /* === PRINCIPLE CARDS === */
+  .principle-cards { display: grid; gap: 1rem; margin-bottom: 2rem; }
+  .principle-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.25rem 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+  /* white on navy: 12.6:1 */
+  .p-num { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #ffffff; font-family: 'DM Serif Display', serif; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .p-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .p-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* === PILLARS GRID === */
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .pillar-card { border-radius: 14px; padding: 1.5rem; position: relative; overflow: hidden; }
+  .pillar-card::after { content: attr(data-num); font-family: 'DM Serif Display', serif; font-size: 5rem; position: absolute; bottom: -1rem; right: 1rem; opacity: 0.08; line-height: 1; pointer-events: none; aria-hidden: true; }
+  /* --blue (#1a5fa8) on --blue-light (#deeaf8): 5.1:1 — AA */
+  .pillar-card.pillar-blue { background: var(--blue-light); color: var(--blue); }
+  /* --green (#165a32) on --green-light (#e0f2e9): 7.2:1 */
+  .pillar-card.pillar-green { background: var(--green-light); color: var(--green); }
+  /* --orange (#7a3f00) on --orange-light (#fdf0e3): 8.4:1 */
+  .pillar-card.pillar-orange { background: var(--orange-light); color: var(--orange); }
+  .pillar-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.5rem; }
+  .pillar-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .pillar-sub { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+
+  /* === MS TOOLS TABLE === */
+  .tool-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 2rem; }
+  .tool-table th { background: var(--navy); color: #ffffff; padding: 0.75rem 1rem; text-align: left; font-weight: 600; font-size: 13px; }
+  .tool-table th:first-child { border-radius: 8px 0 0 0; }
+  .tool-table th:last-child { border-radius: 0 8px 0 0; }
+  .tool-table td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; color: var(--text); }
+  .tool-table tr:last-child td { border-bottom: none; }
+  .tool-table tr:nth-child(even) td { background: var(--blue-xlight); }
+  /* --navy on white: 12.6:1 */
+  .tool-name { font-weight: 700; color: var(--navy); }
+  /* --green on --green-light: 7.2:1 */
+  .action-pill { display: inline-block; background: var(--green-light); color: var(--green); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-top: 4px; border: 1px solid rgba(22,90,50,0.2); }
+
+  /* === QUICK WIN CARDS (new) === */
+  .quickwin-grid { display: grid; gap: 1rem; margin-bottom: 2rem; }
+  .quickwin-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; padding: 1.125rem 1.25rem; }
+  .qw-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .qw-who { font-size: 12px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .qw-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* === STAKEHOLDER GRID === */
+  .stakeholder-grid { display: grid; gap: 0.875rem; }
+  .s-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.125rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; align-items: start; }
+  .s-role { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .s-why { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  /* --blue (#1a5fa8) on --blue-xlight (#f0f6fd): 5.7:1 */
+  .s-how { font-size: 12.5px; color: var(--blue); line-height: 1.5; background: var(--blue-xlight); border-radius: 6px; padding: 0.5rem 0.625rem; border: 1px solid var(--blue-light); }
+  .s-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+
+  /* === ACTION PLAN === */
+  .action-phase { margin-bottom: 2.5rem; }
+  .phase-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .phase-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .phase-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  /* all contrast verified below */
+  /* --green on --green-light: 7.2:1 */
+  .phase-badge.now { background: var(--green-light); color: var(--green); border: 1px solid rgba(22,90,50,0.2); }
+  /* --blue on --blue-light: 5.1:1 */
+  .phase-badge.soon { background: var(--blue-light); color: var(--blue); border: 1px solid rgba(26,95,168,0.2); }
+  /* --purple on --purple-light: 9.1:1 */
+  .phase-badge.later { background: var(--purple-light); color: var(--purple); border: 1px solid rgba(61,36,104,0.2); }
+  .action-items { display: grid; gap: 0.625rem; }
+  .action-item { background: var(--white); border: 1px solid var(--border); border-radius: 9px; padding: 0.875rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .action-text { font-size: 14px; color: var(--text); line-height: 1.55; }
+  /* --green on --green-light: 7.2:1 */
+  .free-badge { flex-shrink: 0; background: var(--green-light); color: var(--green); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.04em; border: 1px solid rgba(22,90,50,0.2); }
+
+  /* === DEBATE CARDS === */
+  .debate-grid { display: grid; gap: 1rem; }
+  .debate-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; }
+  /* --blue on --blue-light: 5.1:1 */
+  .q-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-light); color: var(--blue); font-size: 15px; font-family: 'DM Serif Display', serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+  .q-text { font-size: 14px; color: var(--navy); line-height: 1.65; }
+
+  /* === RESOURCES GRID === */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .res-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.125rem; }
+  /* --text-muted (#4a5b6e) on white: 5.9:1 */
+  .res-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .res-item { font-size: 13px; color: var(--text); line-height: 1.5; padding: 0.4rem 0; border-bottom: 1px solid rgba(15,38,69,0.06); }
+  .res-item:last-child { border-bottom: none; }
+  .res-link { color: var(--blue); text-decoration: underline; font-size: 13px; display: block; padding: 0.4rem 0; border-bottom: 1px solid rgba(15,38,69,0.06); }
+  .res-link:last-child { border-bottom: none; }
+
+  /* === DIGITAL SKILLS CURRICULUM (new tab) === */
+  .dsc-framework { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+  .dsc-level { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .dsc-level-header { padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.875rem; }
+  .dsc-badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .dsc-badge.entry { background: var(--green-light); color: var(--green); border: 1px solid rgba(22,90,50,0.2); }
+  .dsc-badge.developing { background: var(--blue-light); color: var(--blue); border: 1px solid rgba(26,95,168,0.2); }
+  .dsc-badge.confident { background: var(--purple-light); color: var(--purple); border: 1px solid rgba(61,36,104,0.2); }
+  .dsc-level-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .dsc-level-who { font-size: 12.5px; color: var(--text-muted); }
+  .dsc-skills { padding: 0 1.25rem 1.125rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; }
+  .dsc-skill { font-size: 13px; color: var(--text-muted); padding: 0.4rem 0.625rem; background: var(--surface); border-radius: 6px; border: 1px solid var(--border); line-height: 1.4; }
+
+  .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  /* === TIMELINE BAND (new) === */
+  .timeline-band { background: var(--navy); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .tl-item { text-align: center; }
+  /* white on navy: 12.6:1 */
+  .tl-month { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #ffffff; margin-bottom: 3px; }
+  .tl-desc { font-size: 11.5px; color: #7db8f0; font-weight: 500; line-height: 1.4; }
+
+  /* === PEOPLE CHIPS (new) === */
+  .people-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.875rem 0; }
+  .person-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-xlight); border: 1px solid var(--blue-light); border-radius: 20px; padding: 4px 12px; font-size: 12.5px; font-weight: 600; color: var(--blue); }
+  .person-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-mid); flex-shrink: 0; }
+
+  /* === BULLET LIST === */
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li { padding: 0.5rem 0 0.5rem 1.5rem; position: relative; font-size: 14px; color: var(--text-muted); line-height: 1.6; border-bottom: 1px solid rgba(15,38,69,0.05); }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li::before { content: ''; position: absolute; left: 0; top: 0.95rem; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-mid); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 640px) {
+    .hero { padding: 2rem 1.25rem 2rem; }
+    .tab-panel { padding: 1.5rem 1.25rem 2.5rem; }
+    .assumption-row { grid-template-columns: 1fr; }
+    .s-card { grid-template-columns: 1fr; }
+    .tool-table { display: block; overflow-x: auto; }
+    .timeline-band { grid-template-columns: 1fr 1fr; }
+    .tab-btn { font-size: 12px; padding: 1rem 0.75rem 0.875rem; }
+  }
+
+  /* === PRINT === */
+  @media print {
+    .tab-bar { display: none; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .hero { background: #fff; color: #000; padding: 1rem 0; }
+    .hero h1, .hero-tag, .hero-sub, .hero-duration, .hero-callout { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="hero" role="banner">
+  <div class="hero-tag" aria-label="Document category">Weston College · Digital Inclusion Strategy · Draft for Discussion · March 2026</div>
+  <h1>Learning<br><em>Without Barriers</em></h1>
+  <p class="hero-sub">A 9-month strategy framework for digital inclusion — anchored in ESOL and SEND as the proof of concept for the whole college.</p>
+  <div class="hero-duration" role="note" aria-label="Strategy duration">
+    <span class="hero-duration-dot" aria-hidden="true"></span>
+    9-month programme · March 2026 – December 2026 · All stakeholders · Significant impact on most vulnerable learners
+  </div>
+  <blockquote class="hero-callout">
+    "Every learner and member of staff at Weston College can access, engage with, and benefit from digital learning — regardless of ability, language, background, connectivity, or prior experience."
+  </blockquote>
+</header>
+
+<nav aria-label="Strategy sections" role="navigation">
+  <div class="tab-bar" role="tablist" aria-label="Strategy tabs">
+    <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-case" id="btn-case" data-tab="case">
+      <span class="tab-dot" aria-hidden="true"></span>The Case
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vision" id="btn-vision" data-tab="vision" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Vision &amp; Principles
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-pillars" id="btn-pillars" data-tab="pillars" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Three Pillars
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-mstools" id="btn-mstools" data-tab="mstools" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>MS Tools &amp; Quick Wins
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-digital-skills" id="btn-digital-skills" data-tab="digital-skills" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Digital Skills Curriculum
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-stakeholders" id="btn-stakeholders" data-tab="stakeholders" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Stakeholders
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-actions" id="btn-actions" data-tab="actions" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Action Plan
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-debate" id="btn-debate" data-tab="debate" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Debate Questions
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-resources" id="btn-resources" data-tab="resources" tabindex="-1">
+      <span class="tab-dot" aria-hidden="true"></span>Resources
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- TAB: THE CASE -->
+  <div class="tab-panel" id="tab-case" role="tabpanel" aria-labelledby="btn-case" aria-hidden="false">
+    <p class="section-label">Why this matters</p>
+    <h2 class="section-title">The Case for Change</h2>
+    <p class="section-lead">The Post-16 Education and Skills White Paper (November 2025) makes significant digital assumptions that risk leaving our most vulnerable learners behind — unless we act by design. A 9-month focused programme, anchored in ESOL and SEND, gives us a clear, evidence-generating foundation for everything that follows.</p>
+
+    <div class="callout purple">
+      By focusing on ESOL and SEND learners first, we improve the learning experience across the <em>whole</em> college. If we design for those with the greatest access needs, we raise the floor for everyone. This is the piece that shapes the work with Lois, Liz, and Andy Girling — and provides the foundation to build from.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">White Paper Assumptions vs. Weston College Reality</div>
+      <div class="assumption-grid" role="table" aria-label="White Paper assumptions compared to Weston College risks">
+        <div class="assumption-row header" role="row">
+          <div class="assumption-cell" role="columnheader">White Paper Assumption</div>
+          <div class="assumption-cell risk" role="columnheader">Likely risk at Weston College</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">All learners have reliable internet access and connected devices</div>
+          <div class="assumption-cell risk" role="cell">Coastal and rural areas around Weston-super-Mare have real connectivity gaps; many ESOL and SEND learners face device poverty</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">Staff are digitally confident and can deliver effective blended and digital learning</div>
+          <div class="assumption-cell risk" role="cell">Confidence with Teams, accessible resource creation, and assistive technology varies significantly across the college</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">Digital skills are embedded across all curriculum areas</div>
+          <div class="assumption-cell risk" role="cell">Many curriculum areas have limited digital integration; foundational skills are not consistently taught or assumed</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">SEND learners can access mainstream digital provision post-16</div>
+          <div class="assumption-cell risk" role="cell">Without proactive accessibility design, digital barriers actively exclude SEND learners from engaging with course materials</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">Learners will navigate VLEs, Teams, and online admin processes independently</div>
+          <div class="assumption-cell risk" role="cell">ESOL learners may lack both digital literacy and language skills to navigate these platforms without support</div>
+        </div>
+        <div class="assumption-row" role="row">
+          <div class="assumption-cell" role="cell">Institutions have infrastructure to support digital apprenticeships and T Levels in AI</div>
+          <div class="assumption-cell risk" role="cell">Without foundational digital access and literacy in place, participation in growth sector training will be inequitable</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout orange">
+      Key insight: Digital Inclusion is not mentioned explicitly enough in the White Paper — but its absence as a precondition undermines everything else the paper is trying to achieve.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">What DigiFest 2026 Told Us</div>
+      <ul class="bullet-list" aria-label="Key signals from DigiFest 2026">
+        <li>Industries have transformed, but learning has not kept pace — digital inclusion is now social inclusion</li>
+        <li>Only 19% of young people see real opportunities for genuine involvement in shaping digital change</li>
+        <li>Digital poverty is real — equity of devices, connectivity, and literacy cannot be assumed</li>
+        <li>Staff capability remains the number one barrier across FE and HE — not budget, not tools</li>
+        <li>Ethical and responsible digital practice must be embedded in everyday TLA, not bolted on</li>
+        <li>Learners from KS4 are unlikely to have developed digital skills unless they studied a digital-focused subject — we cannot assume foundational competence at enrolment</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Why 9 months — and why now</div>
+      <div class="timeline-band" role="list" aria-label="9-month programme timeline">
+        <div class="tl-item" role="listitem"><div class="tl-month">Mar–Apr</div><div class="tl-desc">Foundation: SLT mandate, MS tool pilots, Jisc baseline</div></div>
+        <div class="tl-item" role="listitem"><div class="tl-month">May–Jul</div><div class="tl-desc">Build: CPD, Teams standards, Student Advisory Group, Quick Wins rollout</div></div>
+        <div class="tl-item" role="listitem"><div class="tl-month">Sep–Oct</div><div class="tl-desc">Embed: TLA framework, Digital Skills Curriculum launch, Jisc DEI survey</div></div>
+        <div class="tl-item" role="listitem"><div class="tl-month">Nov–Dec</div><div class="tl-desc">Evaluate &amp; evolve: evidence review, strategy refresh, Pillar 3 agenda</div></div>
+      </div>
+      <p class="section-lead" style="margin-bottom:0">The 9-month timeframe is deliberate. It brings in multiple stakeholders. It significantly improves the learning experience of our most vulnerable learners. It sets a clear direction. And it provides the foundation on which subsequent, more ambitious work can be built — including the work with Lois and Liz before they leave, and the developing relationship with Andy Girling.</p>
+    </div>
+  </div>
+
+  <!-- TAB: VISION & PRINCIPLES -->
+  <div class="tab-panel" id="tab-vision" role="tabpanel" aria-labelledby="btn-vision" aria-hidden="true">
+    <p class="section-label">Direction of travel</p>
+    <h2 class="section-title">Vision &amp; Strategic Principles</h2>
+    <p class="section-lead">Five principles guide every decision in this strategy — from the tools we choose to the way we involve students and front-line staff.</p>
+
+    <div class="principle-cards" role="list">
+      <div class="principle-card" role="listitem">
+        <div class="p-num" aria-label="Principle 1">1</div>
+        <div>
+          <div class="p-title">Inclusion by Design, Not Reaction</div>
+          <div class="p-body">Digital inclusion must be built into every process, system, and resource from the start — not retrofitted. This applies to curriculum design, staff development, IT procurement, and student communications. It includes the physical spaces learners enter — from reception tablets to safeguarding conversations.</div>
+        </div>
+      </div>
+      <div class="principle-card" role="listitem">
+        <div class="p-num" aria-label="Principle 2">2</div>
+        <div>
+          <div class="p-title">Start with Our Most Excluded Learners</div>
+          <div class="p-body">ESOL and SEND learners face the sharpest digital barriers. If we design systems and resources to work for them, they will work better for everyone. These communities are our proof of concept and our conscience — and the 9-month programme is built around this truth.</div>
+        </div>
+      </div>
+      <div class="principle-card" role="listitem">
+        <div class="p-num" aria-label="Principle 3">3</div>
+        <div>
+          <div class="p-title">Everyone is Responsible</div>
+          <div class="p-body">Digital inclusion is not the responsibility of one team. It must be owned by the whole college — from SLT to front-line staff, including First Aiders, Safeguarding and Welfare teams, Reception, Enrolment, and all teaching staff.</div>
+        </div>
+      </div>
+      <div class="principle-card" role="listitem">
+        <div class="p-num" aria-label="Principle 4">4</div>
+        <div>
+          <div class="p-title">Quick Wins Drive Momentum</div>
+          <div class="p-body">We will identify high-impact, low-cost actions using free tools already available — primarily Microsoft 365 and Jisc resources — to generate visible progress quickly. This includes deploying MS Translate in reception spaces and with front-line welfare staff immediately.</div>
+        </div>
+      </div>
+      <div class="principle-card" role="listitem">
+        <div class="p-num" aria-label="Principle 5">5</div>
+        <div>
+          <div class="p-title">Student Voice is Non-Negotiable</div>
+          <div class="p-body">Learners must help shape this strategy as genuine co-designers, not a tick-box exercise. This is particularly important for ESOL, SEND, and young learners from KS4 backgrounds who arrive without the digital skills they need to thrive.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      The strategy builds on three pillars — Foundations, Systems &amp; Culture, and Equity &amp; Empowerment — alongside a new Digital Skills Curriculum strand being developed with Liam. See the dedicated tabs for full detail on each.
+    </div>
+  </div>
+
+  <!-- TAB: THREE PILLARS -->
+  <div class="tab-panel" id="tab-pillars" role="tabpanel" aria-labelledby="btn-pillars" aria-hidden="true">
+    <p class="section-label">Strategic structure</p>
+    <h2 class="section-title">The Three Pillars</h2>
+    <p class="section-lead">These pillars are not sequential — they progress in parallel. Pillar 1 lays the necessary foundation that makes Pillars 2 and 3 sustainable.</p>
+
+    <div class="pillars-grid" role="list">
+      <div class="pillar-card pillar-blue" data-num="1" role="listitem">
+        <div class="pillar-num">Pillar 1 · Start here</div>
+        <div class="pillar-title">Foundations</div>
+        <div class="pillar-sub">Accessibility, inclusion &amp; foundational digital skills — using ESOL and SEND as the quality drivers and proof of concept</div>
+      </div>
+      <div class="pillar-card pillar-green" data-num="2" role="listitem">
+        <div class="pillar-num">Pillar 2</div>
+        <div class="pillar-title">Systems &amp; Culture</div>
+        <div class="pillar-sub">Whole-college digital culture, consistent MS Teams use, resource sharing standards, and front-line staff capability</div>
+      </div>
+      <div class="pillar-card pillar-orange" data-num="3" role="listitem">
+        <div class="pillar-num">Pillar 3 · Horizon</div>
+        <div class="pillar-title">Equity &amp; Empowerment</div>
+        <div class="pillar-sub">Student voice, social justice, Digital Skills Curriculum, and wider community digital inclusion impact</div>
+      </div>
+    </div>
+
+    <div class="divider" role="separator"></div>
+
+    <div class="subsection">
+      <div class="subsection-title">Pillar 1 · Foundations — Key Actions</div>
+      <ul class="bullet-list">
+        <li>Adopt the Jisc FE Accessibility Training Matrix as the backbone of staff development</li>
+        <li>Require all digital resources to pass the built-in MS Accessibility Check before upload</li>
+        <li>Establish a minimum standard for lesson resource sharing via Teams (consistent folder structure, accessible formats, alt text)</li>
+        <li>Join the Jisc Accessibility Community — free monthly drop-in clinics, first Wednesday of each month</li>
+        <li>Register with Good Things Foundation National Digital Inclusion Network — unlocks free grants and the National Databank</li>
+        <li>Deploy MS Translate in reception spaces and with front-line welfare, safeguarding, and first aid staff immediately</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Pillar 2 · Systems &amp; Culture — Key Actions</div>
+      <ul class="bullet-list">
+        <li>Establish a consistent Teams Learning Environment structure as the college-wide standard across all curriculum areas</li>
+        <li>Introduce a Weston College Digital Resource Quality Standard checklist — simple, one-page, built around the MS Accessibility Checker</li>
+        <li>Run 30-minute staff CPD sessions on the top Microsoft accessibility tools — Immersive Reader, Captions, Accessibility Checker, MS Translate</li>
+        <li>Use the Jisc BDC Discovery Tool to baseline staff digital confidence and identify priority development areas</li>
+        <li>Identify 5–10 Digital Champion volunteers (staff and students) to form a peer support network</li>
+        <li>Train front-line staff — including First Aiders, Safeguarding, Welfare, and Reception — in MS Translate for conversations with ESOL learners</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Pillar 3 · Equity &amp; Empowerment — Questions to Hold</div>
+      <ul class="bullet-list">
+        <li>What Social Justice and Eco System changes could or should Weston College advocate for or model?</li>
+        <li>Could the college become a Good Things Foundation Digital Inclusion Hub, serving the wider Weston-super-Mare community?</li>
+        <li>How does the Digital Skills Curriculum connect to existing EDI commitments?</li>
+        <li>How might a future Anti-Racist and Inclusive Digital Strategy build on the foundations laid in this 9-month programme?</li>
+      </ul>
+      <div class="callout orange">
+        Recommendation: Hold Pillar 3 lightly for now. Document the questions, create space to debate them, but don't let them delay the urgent foundational work of Pillars 1 and 2. The 9-month programme creates the evidence base that makes Pillar 3 achievable.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: MS TOOLS & QUICK WINS -->
+  <div class="tab-panel" id="tab-mstools" role="tabpanel" aria-labelledby="btn-mstools" aria-hidden="true">
+    <p class="section-label">Free tools · Maximum impact</p>
+    <h2 class="section-title">Microsoft Free Tools &amp; Immediate Quick Wins</h2>
+    <p class="section-lead">Microsoft 365 Education contains a powerful set of free accessibility and inclusion tools — built-in, mainstream, and non-stigmatising. And beyond the classroom, MS Translate creates transformational possibilities for front-line staff and college spaces.</p>
+
+    <div class="callout green">
+      All tools listed here are already available through your existing Microsoft 365 Education licence. Zero additional cost. The barrier is awareness and habit — not budget.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">The classroom toolkit — six tools to start this week</div>
+      <table class="tool-table" aria-label="Microsoft free accessibility tools for classroom use">
+        <thead>
+          <tr>
+            <th scope="col" style="width:20%">Tool</th>
+            <th scope="col" style="width:42%">Benefit for ESOL and SEND learners</th>
+            <th scope="col" style="width:38%">Action to take</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="tool-name">Immersive Reader</div></td>
+            <td>Text-to-speech, translation into 100+ languages, text spacing and font adjustments. Built into Teams, Word, OneNote, Forms, and PowerPoint.</td>
+            <td><span class="action-pill">Train all staff</span><br><span style="font-size:13px;color:var(--text-muted)">Make it standard in resource inductions</span></td>
+          </tr>
+          <tr>
+            <td><div class="tool-name">Live Captions &amp; Translator</div></td>
+            <td>Real-time captions in 60+ languages. Transforms access for d/Deaf, hard of hearing, and ESOL learners in live and recorded sessions.</td>
+            <td><span class="action-pill">Enable as default</span><br><span style="font-size:13px;color:var(--text-muted)">All Teams meetings and recordings</span></td>
+          </tr>
+          <tr>
+            <td><div class="tool-name">Accessibility Checker</div></td>
+            <td>Checks all Office documents for colour contrast, alt text, and reading order — removing barriers for learners with visual impairments and processing differences.</td>
+            <td><span class="action-pill">Add to QA checklist</span><br><span style="font-size:13px;color:var(--text-muted)">Required for all uploaded materials</span></td>
+          </tr>
+          <tr>
+            <td><div class="tool-name">Dictation / Speech-to-Text</div></td>
+            <td>Allows learners with limited mobility, dyslexia, or low written English to produce work via speech. Significantly reduces assessment barriers.</td>
+            <td><span class="action-pill">Promote as standard</span><br><span style="font-size:13px;color:var(--text-muted)">Share with SEND team; create learner-facing how-to guidance</span></td>
+          </tr>
+          <tr>
+            <td><div class="tool-name">Reading Coach</div></td>
+            <td>Free AI reading fluency tool used by 500,000+ learners in 190+ countries. Strong evidence of 1–2 reading level gains in 6–8 weeks — transformative for ESOL learners.</td>
+            <td><span class="action-pill">Pilot with ESOL</span><br><span style="font-size:13px;color:var(--text-muted)">Measure levels before and after; use as strategy evidence</span></td>
+          </tr>
+          <tr>
+            <td><div class="tool-name">Microsoft Translator</div></td>
+            <td>Real-time multi-device conversation translation. Bridges language barriers between learners, parents, and staff instantly — in classrooms, meetings, and one-to-one conversations.</td>
+            <td><span class="action-pill">Deploy college-wide</span><br><span style="font-size:13px;color:var(--text-muted)">Reception, welfare, safeguarding, parent evenings, enrolment</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Beyond the classroom — immediate quick wins across the college</div>
+      <p style="font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:1.25rem">MS Translate is not only a classroom tool. With imagination and minimal effort, it can transform how the whole college communicates with ESOL learners — from the moment they walk through the door.</p>
+      <div class="quickwin-grid" role="list">
+        <div class="quickwin-card" role="listitem">
+          <div class="qw-who">Quick win · Immediate · Free</div>
+          <div class="qw-title">Locked-down tablets in all reception spaces with MS Translate</div>
+          <div class="qw-body">Static tablets mounted or available at all reception points with Microsoft Translator open and ready. A new arrival who speaks no English can communicate with Reception staff in their language from day one. Simple, realistic, and profound in its impact on a learner's first experience of the college.</div>
+        </div>
+        <div class="quickwin-card" role="listitem">
+          <div class="qw-who">Quick win · This term · Free</div>
+          <div class="qw-title">First Aiders using MS Translate in emergencies</div>
+          <div class="qw-body">Imagine a first aider attending to a learner who is distressed and cannot communicate in English. MS Translate on their phone means they can understand what has happened, communicate what help is coming, and convey care and reassurance — in real time. Train all first aid staff this term.</div>
+        </div>
+        <div class="quickwin-card" role="listitem">
+          <div class="qw-who">Quick win · This term · Free</div>
+          <div class="qw-title">Safeguarding and Welfare staff conversations via MS Translate</div>
+          <div class="qw-body">Safeguarding disclosures, welfare conversations, and pastoral support often happen with learners who are not confident in English. MS Translate provides an immediate, accessible bridge — enabling safe, accurate, and dignified communication without waiting for an interpreter. A significant and realistic improvement to the quality and safety of these conversations.</div>
+        </div>
+        <div class="quickwin-card" role="listitem">
+          <div class="qw-who">Quick win · Summer term · Free</div>
+          <div class="qw-title">ESOL enrolment and initial assessment conversations</div>
+          <div class="qw-body">The enrolment and initial assessment process is often the first point where ESOL learners encounter significant language barriers. MS Translate — on a tablet or phone — allows enrolment staff to gather accurate information, explain the process clearly, and make the learner feel welcomed and understood from their very first day.</div>
+        </div>
+        <div class="quickwin-card" role="listitem">
+          <div class="qw-who">Quick win · Summer term · Free</div>
+          <div class="qw-title">Parent evenings and carer conversations</div>
+          <div class="qw-body">ESOL learners frequently have parents and carers who share the same language barriers. MS Translate allows genuinely bilingual parent evenings — real conversations about progress, welfare, and next steps — without the cost or lead time of arranging an external interpreter.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Good Things Foundation — what to use now</div>
+      <ul class="bullet-list">
+        <li>Learn My Way — free online digital skills platform, beginner to intermediate, multi-language, excellent for ESOL learners</li>
+        <li>National Digital Inclusion Network — join as a member to access grants, training, and the National Databank (free SIM and data for learners without connectivity)</li>
+        <li>Digital Champion model — train staff and peer learners to support others informally</li>
+        <li>One-page guidance cards for tutors — supporting digital skills in the classroom, ready to use</li>
+        <li>Generative AI ethical use resources — 8 free courses, directly relevant to the AI Literacy agenda</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Jisc resources for Weston College</div>
+      <ul class="bullet-list">
+        <li>Jisc Building Digital Capability (BDC) Discovery Tool — includes an Accessibility &amp; Inclusion question set. Free for FE subscribers.</li>
+        <li>Jisc Digital Experience Insights (DEI) — surveys learners on digital experience including accessibility; benchmarks against the sector</li>
+        <li>FE Accessibility Training Matrix — maps accessibility training to job roles. Join as a pilot institution in 2025–26.</li>
+        <li>Free monthly Accessibility Community Drop-in — first Wednesday of each month, 12:30–13:30</li>
+        <li>Jisc AI Literacy Framework — 3 modules: Foundation Awareness, Essential/Applied, Ethical &amp; Responsible</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB: DIGITAL SKILLS CURRICULUM (new) -->
+  <div class="tab-panel" id="tab-digital-skills" role="tabpanel" aria-labelledby="btn-digital-skills" aria-hidden="true">
+    <p class="section-label">Emerging strand · In development</p>
+    <h2 class="section-title">Digital Skills Curriculum</h2>
+    <p class="section-lead">In development with Liam and his team. A curriculum model that gives every learner — particularly those arriving from KS4 without digital skills — the foundation they need to make the most of FE, HE, and the workplace.</p>
+
+    <div class="callout purple">
+      Liam and the curriculum team are planning to develop a Digital Skills model aligned with Jisc, DfE, and other external bodies' frameworks. This tab captures the strategic intent and emerging thinking — it will evolve as that work develops over the coming weeks.
+    </div>
+
+    <div class="people-chips" aria-label="People involved in developing this strand">
+      <span class="person-chip">Liam — Curriculum Lead</span>
+      <span class="person-chip">Jisc BDC Framework</span>
+      <span class="person-chip">DfE Essential Digital Skills</span>
+      <span class="person-chip">Good Things Foundation</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">The problem this addresses</div>
+      <div class="callout orange">
+        Learners arriving from KS4 are unlikely to have developed meaningful digital skills unless they studied a digital-focused subject. Secondary education rarely embeds digital capability across the curriculum. We cannot assume any baseline — and without addressing this, learners cannot fully benefit from digital learning, digital assessment, or digital workplaces.
+      </div>
+      <ul class="bullet-list" aria-label="Evidence for the digital skills gap in KS4 learners">
+        <li>Most KS4 learners have social and consumer digital experience — they can use TikTok and WhatsApp — but lack the functional and professional digital skills needed in FE and work</li>
+        <li>Digital skills are not a formal requirement in the KS4 curriculum for most learners, unlike literacy and numeracy</li>
+        <li>The DfE Essential Digital Skills framework identifies five domains: communicating, handling information, transacting, problem-solving, and being safe online — most KS4 leavers have not been formally assessed against any of these</li>
+        <li>Jisc research shows that FE learners consistently rate their digital skills lower than their teachers assume them to be</li>
+        <li>ESOL learners face a compounded barrier — not only digital skills gaps but also language barriers that make navigating digital environments more difficult</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Proposed curriculum framework — three levels</div>
+      <div class="dsc-framework" role="list">
+        <div class="dsc-level" role="listitem">
+          <div class="dsc-level-header">
+            <span class="dsc-badge entry">Entry</span>
+            <div>
+              <div class="dsc-level-title">Foundations of Digital</div>
+              <div class="dsc-level-who">For learners with little or no digital experience — including many ESOL learners and some SEND learners</div>
+            </div>
+          </div>
+          <div class="dsc-skills" role="list" aria-label="Entry level digital skills">
+            <div class="dsc-skill" role="listitem">Using a device safely (keyboard, touchscreen, mouse)</div>
+            <div class="dsc-skill" role="listitem">Creating and logging into accounts</div>
+            <div class="dsc-skill" role="listitem">Sending and receiving emails</div>
+            <div class="dsc-skill" role="listitem">Finding information online safely</div>
+            <div class="dsc-skill" role="listitem">Understanding passwords and online safety</div>
+            <div class="dsc-skill" role="listitem">Accessing and using Microsoft Teams</div>
+            <div class="dsc-skill" role="listitem">Using Immersive Reader for support</div>
+            <div class="dsc-skill" role="listitem">Using Learn My Way (Good Things Foundation)</div>
+          </div>
+        </div>
+        <div class="dsc-level" role="listitem">
+          <div class="dsc-level-header">
+            <span class="dsc-badge developing">Developing</span>
+            <div>
+              <div class="dsc-level-title">Functional Digital Skills</div>
+              <div class="dsc-level-who">For learners who can use devices but lack professional and academic digital skills</div>
+            </div>
+          </div>
+          <div class="dsc-skills" role="list" aria-label="Developing level digital skills">
+            <div class="dsc-skill" role="listitem">Creating and formatting documents in Word</div>
+            <div class="dsc-skill" role="listitem">Building presentations in PowerPoint</div>
+            <div class="dsc-skill" role="listitem">Using Teams for collaboration and file sharing</div>
+            <div class="dsc-skill" role="listitem">Evaluating online information critically</div>
+            <div class="dsc-skill" role="listitem">Understanding copyright, privacy, and digital rights</div>
+            <div class="dsc-skill" role="listitem">Using spreadsheets for basic data</div>
+            <div class="dsc-skill" role="listitem">Submitting assignments digitally</div>
+            <div class="dsc-skill" role="listitem">Communicating professionally by email and Teams</div>
+          </div>
+        </div>
+        <div class="dsc-level" role="listitem">
+          <div class="dsc-level-header">
+            <span class="dsc-badge confident">Confident</span>
+            <div>
+              <div class="dsc-level-title">Digital Confidence for Work &amp; Study</div>
+              <div class="dsc-level-who">For learners preparing for HE, apprenticeships, T Levels, or employment in a digital economy</div>
+            </div>
+          </div>
+          <div class="dsc-skills" role="list" aria-label="Confident level digital skills">
+            <div class="dsc-skill" role="listitem">Using AI tools ethically and effectively</div>
+            <div class="dsc-skill" role="listitem">Creating accessible digital content</div>
+            <div class="dsc-skill" role="listitem">Data literacy and basic analysis</div>
+            <div class="dsc-skill" role="listitem">Digital project management</div>
+            <div class="dsc-skill" role="listitem">Online professional presence and identity</div>
+            <div class="dsc-skill" role="listitem">Cybersecurity awareness</div>
+            <div class="dsc-skill" role="listitem">Digital skills for sector-specific roles</div>
+            <div class="dsc-skill" role="listitem">AI Literacy (Jisc 3-module framework)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Alignment with external frameworks</div>
+      <div class="resources-grid" aria-label="External frameworks for digital skills curriculum alignment">
+        <div class="res-card">
+          <div class="res-cat">Jisc</div>
+          <div class="res-item">Building Digital Capability (BDC) Framework — 6 elements including digital learning, digital creation, digital communication</div>
+          <div class="res-item">AI Literacy Framework — 3 modules for all staff and learners</div>
+          <div class="res-item">Digital Experience Insights — survey tool to baseline and measure learner digital capability</div>
+        </div>
+        <div class="res-card">
+          <div class="res-cat">DfE</div>
+          <div class="res-item">Essential Digital Skills (EDS) framework — 5 domains: communicating, handling information and content, transacting, problem-solving, being safe and legal online</div>
+          <div class="res-item">EDS Qualifications at Entry Level 3 and Level 1 — stackable, fundable, recognised</div>
+        </div>
+        <div class="res-card">
+          <div class="res-cat">Good Things Foundation</div>
+          <div class="res-item">Learn My Way — free platform aligned to EDS; multi-language; ESOL-appropriate</div>
+          <div class="res-item">Digital Skills Pathway for Shared Prosperity — evidence-based curriculum model for disadvantaged learners</div>
+        </div>
+        <div class="res-card">
+          <div class="res-cat">UKCF / Gatsby</div>
+          <div class="res-item">Gatsby Benchmarks — digital skills as part of careers and workplace readiness</div>
+          <div class="res-item">UK Curriculum Framework for FE — embedding digital across subject areas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Next steps — what needs to happen</div>
+      <ul class="bullet-list">
+        <li>Liam and curriculum team to review Jisc BDC and DfE EDS frameworks as the primary alignment tools</li>
+        <li>Agree the 3-level curriculum model structure (Entry, Developing, Confident) in the forthcoming planning session</li>
+        <li>Identify which curriculum areas can embed digital skills development within existing programmes — rather than as a standalone bolt-on</li>
+        <li>Explore whether EDS Level 1 qualifications could be offered to ESOL learners as a stackable achievement alongside their main programme</li>
+        <li>Connect the Digital Skills Curriculum to the ESOL enrolment digital baseline check — so learners are streamed to the right level from day one</li>
+        <li>Use Good Things Foundation Learn My Way as the free digital tool for Entry-level learners — reducing resource creation burden on the team</li>
+      </ul>
+      <div class="callout green">
+        This strand connects directly to the 9-month programme. A Digital Skills Curriculum that supports transition from KS4 into FE, and from FE into HE and work, is exactly the kind of equity-focused, evidence-based work that makes the whole strategy coherent and compelling.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: STAKEHOLDERS -->
+  <div class="tab-panel" id="tab-stakeholders" role="tabpanel" aria-labelledby="btn-stakeholders" aria-hidden="true">
+    <p class="section-label">Getting everyone on board</p>
+    <h2 class="section-title">Stakeholders</h2>
+    <p class="section-lead">Digital inclusion is everyone's responsibility. The 9-month programme brings in multiple stakeholder groups — from SLT to front-line welfare staff. Here are the key roles and how to engage them.</p>
+
+    <div class="stakeholder-grid" role="list">
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Senior Leadership Team / Principal</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Strategy ownership, budget, and policy mandate. Without SLT backing, this remains a project not a strategy.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Present this document as the case for change; link to White Paper and Ofsted inspection evidence; frame the 9-month programme as low-risk, high-impact</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Lois &amp; Liz (before they leave)</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Key relationships and institutional knowledge. Their involvement now shapes the direction of this work and ensures continuity beyond their tenure.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Prioritise the 9-month scoping conversations now; ensure their knowledge is captured in the strategy framework; position them as co-architects of the approach</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Andy Girling</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Key partner in shaping the approach — particularly for the systems, culture, and TLA dimensions of the strategy.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Use this document as the opening brief; agree ownership of Pillar 2 elements; connect to the TLA observation framework conversation</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Liam — Curriculum Lead</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Developing the Digital Skills Curriculum model — a critical strand of the strategy that connects to the KS4 transition challenge and the workplace readiness agenda.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Use the Digital Skills Curriculum tab as the starting point for the forthcoming planning session; align to Jisc BDC and DfE EDS frameworks</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Head of IT / Director of Digital</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Controls infrastructure, device access, and MS 365 configuration. Essential for deploying Translate tablets in reception spaces and enabling Teams features college-wide.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Share the MS tools table; frame as a quick win using existing investment; agree the reception tablet rollout plan</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">SEND / Learning Support Manager</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Key ally and co-designer. SEND learners are central to the proof of concept.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Involve early; co-own the SEND elements of Pillar 1; share the Jisc Accessibility Matrix; involve in the Digital Skills Curriculum development</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">ESOL Programme Leader</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">ESOL learners are the highest-impact test group for MS tools. Their success stories are the strategy's best evidence.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Pilot Reading Coach and Translator tools; create case studies from outcomes; co-design the ESOL strand of the Digital Skills Curriculum</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Safeguarding, Welfare &amp; First Aid Teams</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Front-line staff who interact with the most vulnerable learners in high-stakes moments. MS Translate can immediately improve the quality and safety of these interactions.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Deliver a 30-minute MS Translate briefing this term; ensure all front-line welfare and safeguarding staff have the app installed and know how to use it before an emergency arises</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Head of Teaching, Learning &amp; Assessment</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Controls quality framework, observation, and CPD structures. Accessibility must become part of TLA standards.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Propose adding digital accessibility to TLA observation framework; co-develop CPD programme; link to the Digital Resource Quality Standard</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Reception &amp; Enrolment Teams</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">First contact for every learner. The reception experience shapes a learner's first impression of the college — and their sense of belonging.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Deploy MS Translate tablets in all reception spaces; brief all reception staff; add digital baseline check to enrolment process; signpost the National Databank</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Student Union / Representatives</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Essential for co-designing the strategy and the Digital Skills Curriculum — particularly to avoid surface-level 'youthwashing' involvement.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Create a Student Digital Inclusion Advisory Group with real influence; include ESOL and SEND learner representatives; involve in testing the Digital Skills Curriculum model</div></div>
+      </div>
+      <div class="s-card" role="listitem">
+        <div><div class="s-label">Role</div><div class="s-role">Marketing / Communications</div></div>
+        <div><div class="s-label">Why they matter</div><div class="s-why">Must apply accessible content standards to all college communications — internal and external.</div></div>
+        <div><div class="s-label">How to engage</div><div class="s-how">Brief on accessibility standards; audit the website accessibility statement; ensure all ESOL-facing comms are available in multiple languages</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: ACTION PLAN -->
+  <div class="tab-panel" id="tab-actions" role="tabpanel" aria-labelledby="btn-actions" aria-hidden="true">
+    <p class="section-label">Getting started</p>
+    <h2 class="section-title">Action Plan — 9-Month Programme</h2>
+    <p class="section-lead">Actions are grouped by phase across the 9-month programme. The principle: quick wins first, transformation built on solid foundations. Every immediate action is free.</p>
+
+    <div class="action-phase">
+      <div class="phase-header"><div class="phase-badge now" role="note"><div class="phase-dot" aria-hidden="true"></div>Phase 1 · March–April · Immediate</div></div>
+      <div class="action-items" role="list">
+        <div class="action-item" role="listitem"><div class="action-text">Present the 9-month Learning Without Barriers programme to SLT for discussion, mandate, and ownership</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Register Weston College with the Good Things Foundation National Digital Inclusion Network — unlocks grants, training, and the National Databank</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Deploy MS Translate app to all Safeguarding, Welfare, First Aid, and Reception staff — 30-minute briefing this term</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Set up locked-down MS Translate tablets in all main reception spaces — work with IT to configure and mount</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Attend first Jisc Accessibility Community Drop-in — first Wednesday of each month, 12:30–13:30</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Pilot MS Reading Coach with one ESOL group — baseline and track reading levels before and after</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Run the Jisc BDC Discovery Tool accessibility question set with a sample of staff to establish a digital skills baseline</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Convene initial Digital Skills Curriculum planning session with Liam and team — agree framework and alignment to Jisc BDC and DfE EDS</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+      </div>
+    </div>
+
+    <div class="action-phase">
+      <div class="phase-header"><div class="phase-badge soon" role="note"><div class="phase-dot" aria-hidden="true"></div>Phase 2 · May–July · Summer Term</div></div>
+      <div class="action-items" role="list">
+        <div class="action-item" role="listitem"><div class="action-text">Design and deliver 3 staff CPD sessions on MS accessibility tools — Immersive Reader, Captions, Accessibility Checker, MS Translate — 30 mins each, lunch and learn format</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Establish a consistent Teams Learning Environment structure as the college-wide standard, starting with two or three early-adopter curriculum areas</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Create the Weston College Digital Resource Quality Standard — one page, built around the MS Accessibility Checker</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Launch the Student Digital Inclusion Advisory Group — recruit through ESOL, SEND, and Student Union channels</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Audit the college website against the Public Sector Accessibility Regulations — is the accessibility statement current?</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Begin Jisc AI Literacy Module 1 Foundation rollout for all staff — use webinar format to minimise demand on time</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Add digital baseline check to the ESOL enrolment process — agree with ESOL Programme Leader and Student Services</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Begin Digital Skills Curriculum framework development with Liam's team — Entry level content and Learn My Way integration</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+      </div>
+    </div>
+
+    <div class="action-phase">
+      <div class="phase-header"><div class="phase-badge later" role="note"><div class="phase-dot" aria-hidden="true"></div>Phase 3 · September–December · Embed &amp; Evaluate</div></div>
+      <div class="action-items" role="list">
+        <div class="action-item" role="listitem"><div class="action-text">Roll out the Jisc FE Accessibility Training Matrix across all staff roles — use the Phase 2 pilot structure</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Add digital accessibility to the TLA observation and quality assurance framework — in collaboration with Andy Girling</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Launch the Good Things Foundation Digital Champion programme with trained staff and student peer supporters</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Commission a full Jisc Digital Experience Insights (DEI) survey to benchmark learner and staff experience and set improvement targets</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Launch Digital Skills Curriculum for new intake — ESOL and KS4 transition cohorts as priority groups</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Review Reading Coach ESOL pilot data — prepare evaluation report for SLT as evidence of impact</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+        <div class="action-item" role="listitem"><div class="action-text">Strategy review — evaluate 9-month programme against targets; set direction for Pillar 3 work and year 2 ambitions</div><div class="free-badge" aria-label="No cost">FREE</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: DEBATE -->
+  <div class="tab-panel" id="tab-debate" role="tabpanel" aria-labelledby="btn-debate" aria-hidden="true">
+    <p class="section-label">Open questions</p>
+    <h2 class="section-title">Questions for Debate</h2>
+    <p class="section-lead">This document is intended to provoke discussion. These questions are deliberately open — they do not all have right answers yet. They are the conversations this strategy asks us to have.</p>
+
+    <div class="debate-grid" role="list">
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">1</div><div class="q-text">Do we agree that ESOL and SEND learners should be the primary lens for the 9-month programme? What risks or opportunities have we not yet considered?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">2</div><div class="q-text">What is the minimum standard we should set for digital accessibility of resources — and how do we enforce it without creating a culture of compliance over conviction?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">3</div><div class="q-text">Who should own this strategy? Is this a Digital role, a Teaching &amp; Learning role, or does it need a dedicated position or cross-college working group?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">4</div><div class="q-text">How do we genuinely involve students — especially ESOL, SEND, and KS4 transition learners — without it becoming tokenistic? What does real co-design look like?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">5</div><div class="q-text">The Digital Skills Curriculum work with Liam is emerging. What role should the curriculum team play in the broader 9-month programme, and how do we ensure the two strands reinforce each other?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">6</div><div class="q-text">MS Translate in reception spaces and with welfare staff is a quick win with profound impact. What other physical or operational spaces in the college could be transformed by simple, low-cost digital tools?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">7</div><div class="q-text">The Social Justice pillar is the most ambitious. Is this the right moment for it, or should it wait until Pillars 1 and 2 are established? What does success in year 2 look like?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">8</div><div class="q-text">Which specific White Paper digital assumptions worry us most at Weston College — and what can we do about them within this 9-month programme?</div></div>
+      <div class="debate-card" role="listitem"><div class="q-num" aria-hidden="true">9</div><div class="q-text">Are there communities in Weston-super-Mare the college is not currently reaching who need digital inclusion support? Should the college become a community resource — and could this be the Pillar 3 ambition?</div></div>
+    </div>
+  </div>
+
+  <!-- TAB: RESOURCES -->
+  <div class="tab-panel" id="tab-resources" role="tabpanel" aria-labelledby="btn-resources" aria-hidden="true">
+    <p class="section-label">Further reading</p>
+    <h2 class="section-title">Key Resources &amp; References</h2>
+    <p class="section-lead">Everything you need to go deeper — organised by type. All free resources are available now and require no additional procurement.</p>
+
+    <div class="resources-grid" role="list">
+      <div class="res-card" role="listitem">
+        <div class="res-cat">Policy &amp; Frameworks</div>
+        <div class="res-item">Post-16 Education and Skills White Paper (November 2025) — gov.uk</div>
+        <div class="res-item">Government Digital Inclusion Action Plan — gov.uk/digital-inclusion</div>
+        <div class="res-item">DfE Essential Digital Skills Framework — gov.uk</div>
+        <div class="res-item">Public Sector Bodies Accessibility Regulations 2018 — legislation.gov.uk</div>
+        <div class="res-item">Jisc DigiFest 2026: From Disruption to Direction — jisc.ac.uk</div>
+      </div>
+      <div class="res-card" role="listitem">
+        <div class="res-cat">Free Tools · Use Now</div>
+        <a class="res-link" href="https://goodthingsfoundation.org" target="_blank" rel="noopener noreferrer">Good Things Foundation — goodthingsfoundation.org <span class="visually-hidden">(opens in new tab)</span></a>
+        <a class="res-link" href="https://www.learnmyway.com" target="_blank" rel="noopener noreferrer">Learn My Way — learnmyway.com <span class="visually-hidden">(opens in new tab)</span></a>
+        <div class="res-item">Good Things National Databank — free SIMs and data for learners</div>
+        <a class="res-link" href="https://www.microsoft.com/en-gb/education/products/microsoft-365" target="_blank" rel="noopener noreferrer">Microsoft 365 Education — microsoft.com/education <span class="visually-hidden">(opens in new tab)</span></a>
+        <a class="res-link" href="https://translator.microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft Translator — translator.microsoft.com <span class="visually-hidden">(opens in new tab)</span></a>
+        <a class="res-link" href="https://education.microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft Educator Centre (free staff CPD) — education.microsoft.com <span class="visually-hidden">(opens in new tab)</span></a>
+      </div>
+      <div class="res-card" role="listitem">
+        <div class="res-cat">Jisc Resources</div>
+        <a class="res-link" href="https://www.jisc.ac.uk/building-digital-capability" target="_blank" rel="noopener noreferrer">Building Digital Capability (BDC) Discovery Tool <span class="visually-hidden">(opens in new tab)</span></a>
+        <a class="res-link" href="https://www.jisc.ac.uk/digital-experience-insights" target="_blank" rel="noopener noreferrer">Digital Experience Insights (DEI) Survey <span class="visually-hidden">(opens in new tab)</span></a>
+        <div class="res-item">FE Accessibility Training Matrix — apply for pilot</div>
+        <a class="res-link" href="https://www.jisc.ac.uk/accessibility" target="_blank" rel="noopener noreferrer">Accessibility Community Drop-in — 1st Wednesday monthly <span class="visually-hidden">(opens in new tab)</span></a>
+        <div class="res-item">Jisc AI Literacy Framework — 3 modules</div>
+      </div>
+      <div class="res-card" role="listitem">
+        <div class="res-cat">Research &amp; Evidence</div>
+        <div class="res-item">Good Things Foundation: Digital Skills Pathway for Shared Prosperity (2023)</div>
+        <div class="res-item">Jisc FE Learner Digital Experience Insights — annual survey</div>
+        <div class="res-item">OECD Future of Education and Skills 2030</div>
+        <div class="res-item">WCAG 2.2 Accessibility Guidelines — w3.org/WAI</div>
+        <div class="res-item">Anthropic Report on Jobs Impacted by AI (2024)</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2rem" role="note">
+      Weston College · Learning Without Barriers · 9-Month Digital Inclusion Programme · Draft for Discussion · March 2026
+    </div>
+  </div>
+
+</main>
+
+<!-- Visually hidden utility class -->
+<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+
+<script>
+(function() {
+  'use strict';
+
+  const tabBtns = document.querySelectorAll('.tab-btn[role="tab"]');
+  const tabPanels = document.querySelectorAll('.tab-panel[role="tabpanel"]');
+
+  function activateTab(btn) {
+    const target = btn.getAttribute('aria-controls');
+
+    // Update all buttons
+    tabBtns.forEach(function(b) {
+      b.setAttribute('aria-selected', 'false');
+      b.setAttribute('tabindex', '-1');
+    });
+
+    // Update all panels
+    tabPanels.forEach(function(p) {
+      p.setAttribute('aria-hidden', 'true');
+    });
+
+    // Activate selected
+    btn.setAttribute('aria-selected', 'true');
+    btn.setAttribute('tabindex', '0');
+    btn.focus();
+    document.getElementById(target).setAttribute('aria-hidden', 'false');
+
+    // Scroll tab bar to show active tab
+    btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+
+  // Click handler
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activateTab(btn);
+    });
+  });
+
+  // WCAG keyboard navigation (arrow keys for tab pattern)
+  tabBtns.forEach(function(btn, idx) {
+    btn.addEventListener('keydown', function(e) {
+      let newIdx = idx;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        newIdx = (idx + 1) % tabBtns.length;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        newIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        newIdx = 0;
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        newIdx = tabBtns.length - 1;
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateTab(btn);
+        return;
+      }
+      if (newIdx !== idx) {
+        activateTab(tabBtns[newIdx]);
+      }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
